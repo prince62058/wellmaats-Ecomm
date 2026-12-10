@@ -405,6 +405,11 @@ export default function ProductDetailPage() {
 
             {/* Product Measurables: Type, Size, Weight */}
             <div className="flex flex-wrap items-center gap-2 p-3 rounded-2xl bg-leaf/30 border border-forest/15">
+              {p.isPackage && (
+                <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm bg-purple-600 text-white px-3 py-1.5 rounded-xl font-semibold shadow-xs">
+                  📦 Combo Package
+                </span>
+              )}
               {p.productType && (
                 <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm bg-white text-forest px-3 py-1.5 rounded-xl border border-forest/15 font-semibold shadow-xs">
                   <span>💊 Form:</span>
@@ -479,7 +484,7 @@ export default function ProductDetailPage() {
               <TabsList className="inline-flex h-auto gap-1 bg-leaf/40 p-1 rounded-2xl">
                 {[
                   { value: "benefits", label: "Benefits" },
-                  { value: "ingredients", label: "Ingredients" },
+                  { value: "ingredients", label: p.isPackage ? "Includes" : "Ingredients" },
                   { value: "usage", label: "How to Use" },
                   { value: "compliance", label: "Manufactured & Sold By" },
                   { value: "reviews", label: `Reviews (${reviews?.length || 0})` },
@@ -501,8 +506,42 @@ export default function ProductDetailPage() {
 
             <TabsContent value="ingredients">
               <div className="bg-leaf/20 rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-forest/10 w-full min-w-0">
-                <h3 className="font-display font-bold text-forest text-base sm:text-lg mb-3 sm:mb-4">Active Ingredients</h3>
-                <RichText value={p.ingredients || "100% natural Ayurvedic herbs"} />
+                {p.isPackage ? (
+                  <>
+                    <h3 className="font-display font-bold text-forest text-base sm:text-lg mb-3 sm:mb-4">
+                      This Package Includes ({p.packageItems?.length || 0} products)
+                    </h3>
+                    <div className="overflow-x-auto rounded-xl border border-forest/15 bg-white">
+                      <table className="w-full text-sm">
+                        <thead className="bg-forest/5 text-xs uppercase text-forest/70">
+                          <tr>
+                            <th className="text-left px-3 sm:px-4 py-2.5">Product Name</th>
+                            <th className="text-left px-3 sm:px-4 py-2.5">Qty</th>
+                            <th className="text-left px-3 sm:px-4 py-2.5">Pack Size</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {(p.packageItems || []).map((item) => (
+                            <tr key={item.productId} className="border-t border-forest/10">
+                              <td className="px-3 sm:px-4 py-2.5">
+                                <Link to={`/shop/product/${item.productId}`} className="text-forest font-semibold hover:underline">
+                                  {item.title}
+                                </Link>
+                              </td>
+                              <td className="px-3 sm:px-4 py-2.5">{item.qty}</td>
+                              <td className="px-3 sm:px-4 py-2.5">{item.sizeValue} {item.sizeUnit}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <h3 className="font-display font-bold text-forest text-base sm:text-lg mb-3 sm:mb-4">Active Ingredients</h3>
+                    <RichText value={p.ingredients || "100% natural Ayurvedic herbs"} />
+                  </>
+                )}
               </div>
             </TabsContent>
 
@@ -558,7 +597,7 @@ export default function ProductDetailPage() {
                       <span>Marketed &amp; Sold By</span>
                     </div>
                     <p className="font-semibold text-gray-800 text-sm">
-                      {p.manufacturingDetails?.soldBy || siteSettingsData?.defaultManufacturingDetails?.soldBy || "Wellmaats Healthcare / Mother Tatwa"}
+                      {p.manufacturingDetails?.soldBy || siteSettingsData?.defaultManufacturingDetails?.soldBy || "Wellmaats Healthcare"}
                     </p>
                     {(p.manufacturingDetails?.sellerAddress || siteSettingsData?.defaultManufacturingDetails?.sellerAddress) && (
                       <p className="text-xs text-muted-foreground leading-relaxed">

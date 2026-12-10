@@ -40,6 +40,16 @@ function ProductOfferBadges({ product, className = "" }) {
     );
   }
 
+  if (product?.isPackage) {
+    return (
+      <div className={className}>
+        <span className="inline-flex items-center text-[10px] font-bold bg-purple-600 text-white px-2.5 py-0.5 rounded-full shadow-sm whitespace-nowrap select-none">
+          📦 Combo
+        </span>
+      </div>
+    );
+  }
+
   if (product?.isFeatured) {
     return (
       <div className={className}>

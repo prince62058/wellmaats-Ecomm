@@ -3,7 +3,11 @@ import axiosInstance from "@/lib/axiosInstance";
 
 const initialState = {
   isAuthenticated: false,
-  isLoading: false,
+  // Starts true: the app always runs checkAuth() on mount, and route guards
+  // must not make redirect decisions before that first check resolves —
+  // otherwise a hard refresh briefly looks logged-out and redirects away
+  // from the page the user actually requested.
+  isLoading: true,
   user: null,
 };
 

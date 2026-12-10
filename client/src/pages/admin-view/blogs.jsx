@@ -11,7 +11,7 @@ import { useToast } from "@/components/ui/use-toast";
 import { Plus, Pencil, Trash2, Eye, BookOpen, Clock, Globe, Lock } from "lucide-react";
 import axiosInstance from "@/lib/axiosInstance";
 
-const EMPTY = { title: "", slug: "", excerpt: "", content: "", image: "", category: "wellness", tags: "", author: "Mother Tatwa Team", readTime: 3, isPublished: false };
+const EMPTY = { title: "", slug: "", excerpt: "", content: "", image: "", category: "wellness", tags: "", author: "Wellmaats Team", readTime: 3, isPublished: false };
 
 function AdminBlogs() {
   const { toast } = useToast();

@@ -6,6 +6,7 @@ const Product  = require("../../models/Product");
 const User     = require("../../models/User");
 const Coupon   = require("../../models/Coupon");
 const { processReferralReward } = require("./referral-controller");
+const { computePackageStock } = require("../../helpers/package-stock");
 
 const SiteSettings = require("../../models/SiteSettings");
 const Address = require("../../models/Address");
@@ -21,7 +22,10 @@ const createOrder = async (req, res) => {
     const cartItems = [];
     for (const item of cart.items) {
       const product = item.productId;
-      if (!product || !Number.isInteger(item.quantity) || item.quantity < 1 || product.totalStock < item.quantity) {
+      const availableStock = product?.isPackage
+        ? await computePackageStock(product.packageItems)
+        : product?.totalStock;
+      if (!product || !Number.isInteger(item.quantity) || item.quantity < 1 || availableStock < item.quantity) {
         return res.status(400).json({ success: false, message: "A cart item is unavailable or exceeds available stock. Please update your cart." });
       }
       cartItems.push({ productId: String(product._id), title: product.title, image: product.image,
@@ -112,7 +116,17 @@ const capturePayment = async (req, res) => {
       const product = await Product.findById(item.productId);
       if (!product)
         return res.status(404).json({ success: false, message: `Product not found: ${item.title}` });
-      product.totalStock -= item.quantity;
+      if (product.isPackage && product.packageItems?.length) {
+        // Selling a package sells each product inside it — deduct real inventory from every linked product.
+        for (const comp of product.packageItems) {
+          await Product.findByIdAndUpdate(comp.productId, {
+            $inc: { totalStock: -(comp.qty * item.quantity) },
+          });
+        }
+        product.totalStock = await computePackageStock(product.packageItems);
+      } else {
+        product.totalStock -= item.quantity;
+      }
       await product.save();
     }
 

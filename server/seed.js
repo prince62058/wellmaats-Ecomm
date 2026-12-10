@@ -29,10 +29,10 @@ const flashEnd = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000); // 7 days
 
 const products = [
   {
-    title: "Mother Tatwa Drops",
+    title: "Wellmaats Drops",
     description: "Signature Ayurvedic herbal drops for daily immunity and vitality.",
     category: "immunity-drops",
-    brand: "mother-tatwa",
+    brand: "wellmaats",
     price: 599,
     salePrice: 499,
     totalStock: 200,
@@ -51,7 +51,7 @@ const products = [
     title: "Liver Detox Drops",
     description: "Natural liver cleanse formula with Kutki and Bhumi Amla.",
     category: "liver-care",
-    brand: "mother-tatwa",
+    brand: "wellmaats",
     price: 649,
     salePrice: 549,
     totalStock: 150,
@@ -70,7 +70,7 @@ const products = [
     title: "Immunity Booster",
     description: "Power-packed immunity drops with Giloy and Tulsi extract.",
     category: "immunity-drops",
-    brand: "mother-tatwa",
+    brand: "wellmaats",
     price: 549,
     salePrice: 0,
     totalStock: 300,
@@ -86,7 +86,7 @@ const products = [
     title: "Gut Health Drops",
     description: "Digestive wellness drops for a happy, healthy gut.",
     category: "digestive-care",
-    brand: "mother-tatwa",
+    brand: "wellmaats",
     price: 599,
     salePrice: 499,
     totalStock: 180,
@@ -102,7 +102,7 @@ const products = [
     title: "Heart Care Drops",
     description: "Ayurvedic formula for cardiovascular wellness and circulation.",
     category: "heart-wellness",
-    brand: "mother-tatwa",
+    brand: "wellmaats",
     price: 699,
     salePrice: 599,
     totalStock: 120,
@@ -118,7 +118,7 @@ const products = [
     title: "Joint Relief Drops",
     description: "Herbal relief for joint pain, stiffness and inflammation.",
     category: "joint-pain-relief",
-    brand: "mother-tatwa",
+    brand: "wellmaats",
     price: 649,
     salePrice: 549,
     totalStock: 160,
@@ -134,7 +134,7 @@ const products = [
     title: "Hair Growth Drops",
     description: "Bhringraj-powered drops for stronger, thicker hair naturally.",
     category: "skin-hair-care",
-    brand: "mother-tatwa",
+    brand: "wellmaats",
     price: 549,
     salePrice: 449,
     totalStock: 220,
@@ -150,7 +150,7 @@ const products = [
     title: "Women's Care Drops",
     description: "Hormonal balance and wellness drops for women's health.",
     category: "womens-wellness",
-    brand: "mother-tatwa",
+    brand: "wellmaats",
     price: 699,
     salePrice: 599,
     totalStock: 140,
@@ -166,7 +166,7 @@ const products = [
     title: "Lung Care Drops",
     description: "Respiratory support with Vasaka and Mulethi for clear breathing.",
     category: "lung-care",
-    brand: "mother-tatwa",
+    brand: "wellmaats",
     price: 599,
     salePrice: 0,
     totalStock: 170,
@@ -182,7 +182,7 @@ const products = [
     title: "Stress Relief Drops",
     description: "Calming Ashwagandha and Brahmi blend for mental peace.",
     category: "stress-relief",
-    brand: "mother-tatwa",
+    brand: "wellmaats",
     price: 549,
     salePrice: 449,
     totalStock: 190,
@@ -198,7 +198,7 @@ const products = [
     title: "Diabetes Support Drops",
     description: "Blood sugar management with Karela and Jamun extracts.",
     category: "diabetes-support",
-    brand: "mother-tatwa",
+    brand: "wellmaats",
     price: 649,
     salePrice: 0,
     totalStock: 130,
@@ -214,7 +214,7 @@ const products = [
     title: "Kids Wellness Drops",
     description: "Gentle herbal drops safe for children's daily immunity.",
     category: "kids-wellness",
-    brand: "mother-tatwa",
+    brand: "wellmaats",
     price: 449,
     salePrice: 399,
     totalStock: 250,
@@ -258,7 +258,7 @@ async function seed() {
     { $setOnInsert: defaultSiteSettings },
     { upsert: true }
   );
-  console.log(`Seeded ${products.length} Mother Tatwa products & ${features.length} banners`);
+  console.log(`Seeded ${products.length} Wellmaats products & ${features.length} banners`);
 
   const bcrypt = require("bcryptjs");
   const users = [
@@ -279,7 +279,7 @@ async function seed() {
   console.log("   User:  user@example.com / user123\n");
 
   await mongoose.disconnect();
-  console.log("Mother Tatwa seed complete");
+  console.log("Wellmaats seed complete");
 }
 
 seed().catch((err) => {

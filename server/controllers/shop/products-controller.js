@@ -1,4 +1,5 @@
 const Product = require("../../models/Product");
+const { computePackageStock } = require("../../helpers/package-stock");
 
 const getFilteredProducts = async (req, res) => {
   try {
@@ -47,9 +48,14 @@ const getProductDetails = async (req, res) => {
         message: "Product not found!",
       });
 
+    const data = product.toObject();
+    if (data.isPackage) {
+      data.totalStock = await computePackageStock(data.packageItems);
+    }
+
     res.status(200).json({
       success: true,
-      data: product,
+      data,
     });
   } catch (e) {
     console.log(e);

@@ -64,7 +64,7 @@ const fetchCartItems = async (req, res) => {
 
     const cart = await Cart.findOne({ userId }).populate({
       path: "items.productId",
-      select: "image title price salePrice flashSalePrice isFlashSale flashSaleEndsAt productType sizeValue sizeUnit netWeight weightUnit grossWeightInGrams totalStock gstRate hsnCode",
+      select: "image title price salePrice flashSalePrice isFlashSale flashSaleEndsAt productType sizeValue sizeUnit netWeight weightUnit grossWeightInGrams totalStock gstRate hsnCode isPackage packageItems",
     });
 
     if (!cart) {
@@ -102,6 +102,8 @@ const fetchCartItems = async (req, res) => {
       gstRate: item.productId.gstRate != null ? item.productId.gstRate : 5,
       hsnCode: item.productId.hsnCode || "3004",
       totalStock: item.productId.totalStock,
+      isPackage: item.productId.isPackage || false,
+      packageItems: item.productId.packageItems || [],
     }));
 
     res.status(200).json({
@@ -155,7 +157,7 @@ const updateCartItemQty = async (req, res) => {
 
     await cart.populate({
       path: "items.productId",
-      select: "image title price salePrice flashSalePrice isFlashSale flashSaleEndsAt productType sizeValue sizeUnit netWeight weightUnit grossWeightInGrams totalStock gstRate hsnCode",
+      select: "image title price salePrice flashSalePrice isFlashSale flashSaleEndsAt productType sizeValue sizeUnit netWeight weightUnit grossWeightInGrams totalStock gstRate hsnCode isPackage packageItems",
     });
 
     const populateCartItems = cart.items
@@ -179,6 +181,8 @@ const updateCartItemQty = async (req, res) => {
         gstRate: item.productId.gstRate != null ? item.productId.gstRate : 5,
         hsnCode: item.productId.hsnCode || "3004",
         totalStock: item.productId.totalStock,
+      isPackage: item.productId.isPackage || false,
+      packageItems: item.productId.packageItems || [],
       }));
 
     res.status(200).json({
@@ -224,7 +228,7 @@ const deleteCartItem = async (req, res) => {
 
     await cart.populate({
       path: "items.productId",
-      select: "image title price salePrice flashSalePrice isFlashSale flashSaleEndsAt productType sizeValue sizeUnit netWeight weightUnit grossWeightInGrams totalStock gstRate hsnCode",
+      select: "image title price salePrice flashSalePrice isFlashSale flashSaleEndsAt productType sizeValue sizeUnit netWeight weightUnit grossWeightInGrams totalStock gstRate hsnCode isPackage packageItems",
     });
 
     const populateCartItems = cart.items
@@ -248,6 +252,8 @@ const deleteCartItem = async (req, res) => {
         gstRate: item.productId.gstRate != null ? item.productId.gstRate : 5,
         hsnCode: item.productId.hsnCode || "3004",
         totalStock: item.productId.totalStock,
+      isPackage: item.productId.isPackage || false,
+      packageItems: item.productId.packageItems || [],
       }));
 
     res.status(200).json({

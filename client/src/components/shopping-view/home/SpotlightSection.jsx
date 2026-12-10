@@ -12,7 +12,7 @@ function SpotlightSection({ products = [], handleGetProductDetails, handleAddtoC
   const tabsRef = useRef(null);
 
   const allTab = { label: "All Products", category: "all" };
-  const validFilters = Array.isArray(quickFilters) ? quickFilters.filter((q) => q && q.label) : [];
+  const validFilters = Array.isArray(quickFilters) ? quickFilters.filter((q) => q && q.label && q.category !== "all") : [];
   const tabs = [allTab, ...validFilters];
   const safeIdx = activeIdx >= 0 && activeIdx < tabs.length ? activeIdx : 0;
   const active = tabs[safeIdx] || allTab;

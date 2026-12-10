@@ -91,7 +91,7 @@ function AdminSideBar({ open, setOpen }) {
             <Brand brand={brand} onClick={() => { navigate("/admin/dashboard"); setOpen(false); }} />
             <MenuItems setOpen={setOpen} />
             <div className="mt-auto pt-4 border-t border-white/10">
-              <p className="text-[10px] text-white/30 text-center">Mother Tatwa Admin</p>
+              <p className="text-[10px] text-white/30 text-center">{brand.company} Admin</p>
             </div>
           </div>
         </SheetContent>

@@ -81,6 +81,11 @@ function UserCartItemsContent({ cartItem }) {
       />
       <div className="flex-1 min-w-0">
         <h3 className="font-semibold text-forest text-sm truncate">{cartItem?.title}</h3>
+        {cartItem?.isPackage && (
+          <span className="inline-flex items-center text-[10px] font-bold bg-purple-600 text-white px-2 py-0.5 rounded-full mt-1">
+            📦 Combo · {cartItem.packageItems?.length || 0} products
+          </span>
+        )}
         <div className="flex items-center gap-2 mt-2">
           <Button
             variant="outline"

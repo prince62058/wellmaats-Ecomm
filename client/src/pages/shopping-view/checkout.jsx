@@ -180,7 +180,8 @@ function ShoppingCheckout() {
           </p>
           <h1 className="font-display text-3xl md:text-4xl font-bold">Complete Your Order</h1>
           <p className="text-white/70 text-sm mt-2">
-            {items.length} item{items.length > 1 ? "s" : ""} · {brand.name} by {brand.company}
+            {items.length} item{items.length > 1 ? "s" : ""} ·{" "}
+            {brand.company && brand.company !== brand.name ? `${brand.name} by ${brand.company}` : brand.name}
           </p>
         </div>
       </div>

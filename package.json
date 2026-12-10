@@ -2,7 +2,7 @@
   "name": "wellmaats-ecomm",
   "private": true,
   "version": "1.0.0",
-  "description": "Wellmaats / Mother Tatwa e-commerce (Express + React)",
+  "description": "Wellmaats e-commerce (Express + React)",
   "engines": {
     "node": "20.x"
   },

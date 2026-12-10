@@ -79,7 +79,7 @@ function BlogDetail() {
           {blog.title}
         </h1>
 
-        <p className="text-base text-forest/60 mb-1">By {blog.author || "Mother Tatwa Team"}</p>
+        <p className="text-base text-forest/60 mb-1">By {blog.author || "Wellmaats Team"}</p>
 
         {/* Excerpt */}
         {blog.excerpt && (

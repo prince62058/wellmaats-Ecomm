@@ -47,6 +47,22 @@ const ProductSchema = new mongoose.Schema(
     perUnitWeightGrams: { type: Number, default: 0 }, // Weight of a single unit (e.g. one capsule) in grams
     perUnitCartage: { type: Number, default: 0 }, // Packaging/cartage cost per unit in ₹ (internal reference only)
 
+    // Package / Combo: bundles several existing products together.
+    // Selling a package deducts stock from each linked product (see helpers/package-stock.js).
+    isPackage: { type: Boolean, default: false },
+    packageItems: {
+      type: [
+        {
+          productId: { type: mongoose.Schema.Types.ObjectId, ref: "Product", required: true },
+          title: { type: String, default: "" },
+          qty: { type: Number, default: 1, min: 1 },
+          sizeValue: { type: String, default: "" },
+          sizeUnit: { type: String, default: "" },
+        },
+      ],
+      default: [],
+    },
+
     // Dynamic Manufacturing & Seller Details
     manufacturingDetails: {
       manufacturedBy: { type: String, default: "" },

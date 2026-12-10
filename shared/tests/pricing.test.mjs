@@ -25,13 +25,20 @@ test('mixed-slab coupon allocation preserves every paise and final tax total', (
   for (const item of result.itemBreakdown) assert.equal(Math.round((item.taxableAmount + item.gstAmount) * 100), Math.round(item.lineTotal * 100));
 });
 test('delivery slabs are 500g then whole kilograms; free threshold and flat/zero settings work', () => {
-  for (const [weight, charge] of [[500,70],[501,110],[1000,110],[1001,150],[1500,150],[2000,150],[2001,190]]) {
-    assert.equal(calculateDeliveryCharge([{ ...product, grossWeightInGrams: weight }], 800).deliveryCharge, charge);
+  // Slab tiers (packaging overhead disabled here to isolate the 500g/1kg/+per-kg tiering itself)
+  for (const [weight, charge] of [[500,70],[501,95],[1000,95],[1001,135],[1500,135],[2000,135],[2001,175]]) {
+    assert.equal(calculateDeliveryCharge([{ ...product, netWeight: weight, weightUnit: 'gm' }], 800, { packagingOverheadPercent: 0 }).deliveryCharge, charge);
   }
+  // Packaging overhead: net weight gets +30% to become the billable gross weight (default setting)
+  assert.equal(calculateDeliveryCharge([{ ...product, netWeight: 300, weightUnit: 'gm' }], 800).deliveryCharge, 70); // 300*1.3=390 -> <=500g
+  assert.equal(calculateDeliveryCharge([{ ...product, netWeight: 400, weightUnit: 'gm' }], 800).deliveryCharge, 95); // 400*1.3=520 -> <=1kg
+  assert.equal(calculateDeliveryCharge([{ ...product, netWeight: 1000, weightUnit: 'gm' }], 800).deliveryCharge, 135); // 1000*1.3=1300 -> 2kg tier
+  // Free threshold and flat/zero settings (product fixture has no netWeight, so the legacy
+  // grossWeightInGrams of 500 is used as the net-equivalent basis, then +30% overhead applied)
   assert.equal(calculateDeliveryCharge([product], 2499).deliveryCharge, 0);
-  assert.equal(calculateDeliveryCharge([product], 2498.99).deliveryCharge, 70);
+  assert.equal(calculateDeliveryCharge([product], 2498.99).deliveryCharge, 95);
   assert.equal(calculateDeliveryCharge([product], 800, { enableWeightBasedShipping: false, flatFallbackDeliveryCharge: 45 }).deliveryCharge, 45);
-  assert.equal(calculateDeliveryCharge([product], 800, { baseShippingCharge: 0 }).deliveryCharge, 0);
+  assert.equal(calculateDeliveryCharge([product], 800, { baseShippingCharge: 0, packagingOverheadPercent: 0 }).deliveryCharge, 0);
   assert.equal(calculateDeliveryCharge([], 0).deliveryCharge, 0);
 });
 test('coupon amount recalculates after cart changes and obeys its cap and minimum', () => {

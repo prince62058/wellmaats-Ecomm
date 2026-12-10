@@ -173,7 +173,7 @@ function ShoppingFooter() {
       </div>
 
       <div className="border-t border-white/10 py-4 text-center text-white/50 text-sm">
-        © {new Date().getFullYear()} {brand.company}. {brand.name} — {brand.tagline}. All rights reserved.
+        © {new Date().getFullYear()} {brand.company && brand.company !== brand.name ? `${brand.company}. ${brand.name}` : brand.name} — {brand.tagline}. All rights reserved.
       </div>
     </footer>
   );

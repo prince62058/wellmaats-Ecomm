@@ -49,7 +49,7 @@ export default function AuthLayout() {
 
         <div className="relative z-10 flex flex-col justify-center h-full px-8 lg:px-12 py-10 max-w-[52%]">
           <p className="text-[11px] font-bold tracking-[0.28em] uppercase mb-3 text-[#C8A54A]">
-            {brand.name || "Mother Tatwa"} · Drops
+            {brand.name || "Wellmaats"} · Drops
           </p>
           <h1 className="font-display font-bold text-[#0c6534] leading-[1.08] text-[clamp(2.2rem,3.2vw,3.4rem)] mb-3">
             Nature
@@ -90,7 +90,7 @@ export default function AuthLayout() {
               <TreeLogo size={56} />
               <div className="text-center mt-2">
                 <p className="font-display font-bold text-[1.05rem] tracking-[0.18em] uppercase text-[#0c6534]">
-                  {brand.name || "Mother Tatwa"}
+                  {brand.name || "Wellmaats"}
                 </p>
                 <div className="flex items-center justify-center gap-2 my-0.5">
                   <span className="h-px w-5 bg-[#C8A54A]" />

@@ -1,6 +1,6 @@
-# Mother Tatwa — Frontend
+# Wellmaats — Frontend
 
-React + Vite storefront for Mother Tatwa (Wellmaats).
+React + Vite storefront for Wellmaats.
 
 ## Render deploy (Static Site)
 

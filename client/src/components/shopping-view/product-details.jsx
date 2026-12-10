@@ -305,7 +305,7 @@ function ProductDetailsDialog({ open, setOpen, productDetails }) {
             <Tabs defaultValue="benefits" className="mt-8">
               <TabsList className="flex w-full overflow-x-auto scrollbar-hide gap-1 h-auto p-1">
                 <TabsTrigger value="benefits">Benefits</TabsTrigger>
-                <TabsTrigger value="ingredients">Ingredients</TabsTrigger>
+                <TabsTrigger value="ingredients">{productDetails?.isPackage ? "Includes" : "Ingredients"}</TabsTrigger>
                 <TabsTrigger value="usage">How to Use</TabsTrigger>
                 <TabsTrigger value="compliance">Manufactured &amp; Sold By</TabsTrigger>
                 <TabsTrigger value="reviews">Reviews</TabsTrigger>
@@ -325,7 +325,28 @@ function ProductDetailsDialog({ open, setOpen, productDetails }) {
                 )}
               </TabsContent>
               <TabsContent value="ingredients" className="mt-4 text-sm text-muted-foreground">
-                {productDetails?.ingredients ? (
+                {productDetails?.isPackage ? (
+                  <div className="overflow-x-auto rounded-xl border border-forest/15 bg-white">
+                    <table className="w-full text-sm">
+                      <thead className="bg-forest/5 text-xs uppercase text-forest/70">
+                        <tr>
+                          <th className="text-left px-3 py-2">Product Name</th>
+                          <th className="text-left px-3 py-2">Qty</th>
+                          <th className="text-left px-3 py-2">Pack Size</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {(productDetails.packageItems || []).map((item) => (
+                          <tr key={item.productId} className="border-t border-forest/10">
+                            <td className="px-3 py-2">{item.title}</td>
+                            <td className="px-3 py-2">{item.qty}</td>
+                            <td className="px-3 py-2">{item.sizeValue} {item.sizeUnit}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                ) : productDetails?.ingredients ? (
                   <div
                     className="rich-content prose prose-sm max-w-none
                       [&_ul]:list-disc [&_ul]:pl-4 [&_ol]:list-decimal [&_ol]:pl-4
@@ -377,7 +398,7 @@ function ProductDetailsDialog({ open, setOpen, productDetails }) {
                     <div>
                       <p className="font-bold text-forest text-xs uppercase tracking-wide">Marketed &amp; Sold By</p>
                       <p className="text-gray-800 font-medium mt-0.5">
-                        {productDetails?.manufacturingDetails?.soldBy || siteSettingsData?.defaultManufacturingDetails?.soldBy || "Wellmaats Healthcare / Mother Tatwa"}
+                        {productDetails?.manufacturingDetails?.soldBy || siteSettingsData?.defaultManufacturingDetails?.soldBy || "Wellmaats Healthcare"}
                       </p>
                       {(productDetails?.manufacturingDetails?.sellerAddress || siteSettingsData?.defaultManufacturingDetails?.sellerAddress) && (
                         <p className="text-muted-foreground text-xs mt-0.5">

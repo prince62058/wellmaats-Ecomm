@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * End-to-end API flow test for Mother Tatwa MERN app
+ * End-to-end API flow test for Wellmaats MERN app
  */
 require("dotenv").config();
 const axios = require("axios");
@@ -66,7 +66,7 @@ async function setupUsers() {
 }
 
 async function run() {
-  console.log("\n🧪 Mother Tatwa — Full Flow Test\n");
+  console.log("\n🧪 Wellmaats — Full Flow Test\n");
   console.log(`Server: ${BASE}\n`);
 
   // ── Setup test users in Atlas ──

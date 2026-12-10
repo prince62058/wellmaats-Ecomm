@@ -45,7 +45,7 @@ export const loginFormControls = [
   },
 ];
 
-export function getAddProductFormElements(categories = PRODUCT_CATEGORIES, brands = [{ id: "mother-tatwa", label: "Mother Tatwa" }]) {
+export function getAddProductFormElements(categories = PRODUCT_CATEGORIES, brands = [{ id: "wellmaats", label: "Wellmaats" }]) {
   return [
     {
       label: "Title",
@@ -141,7 +141,7 @@ export { categoryOptionsMap, brandOptionsMap };
 
 export const filterOptions = {
   category: PRODUCT_CATEGORIES,
-  brand: [{ id: "mother-tatwa", label: "Mother Tatwa" }],
+  brand: [{ id: "wellmaats", label: "Wellmaats" }],
 };
 
 export const sortOptions = [

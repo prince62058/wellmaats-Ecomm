@@ -76,6 +76,7 @@ function App() {
           element={
             <CheckAuth
               isAuthenticated={isAuthenticated}
+              isLoading={isLoading}
               user={user}
             ></CheckAuth>
           }
@@ -83,7 +84,7 @@ function App() {
         <Route
           path="/auth"
           element={
-            <CheckAuth isAuthenticated={isAuthenticated} user={user}>
+            <CheckAuth isAuthenticated={isAuthenticated} isLoading={isLoading} user={user}>
               <AuthLayout />
             </CheckAuth>
           }
@@ -94,7 +95,7 @@ function App() {
         <Route
           path="/admin"
           element={
-            <CheckAuth isAuthenticated={isAuthenticated} user={user}>
+            <CheckAuth isAuthenticated={isAuthenticated} isLoading={isLoading} user={user}>
               <AdminLayout />
             </CheckAuth>
           }
@@ -110,7 +111,7 @@ function App() {
         <Route
           path="/shop"
           element={
-            <CheckAuth isAuthenticated={isAuthenticated} user={user}>
+            <CheckAuth isAuthenticated={isAuthenticated} isLoading={isLoading} user={user}>
               <ShoppingLayout />
             </CheckAuth>
           }

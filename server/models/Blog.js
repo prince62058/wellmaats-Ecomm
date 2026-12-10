@@ -9,7 +9,7 @@ const BlogSchema = new mongoose.Schema(
     image: { type: String, default: "" },
     category: { type: String, default: "wellness" },
     tags: [String],
-    author: { type: String, default: "Mother Tatwa Team" },
+    author: { type: String, default: "Wellmaats Team" },
     readTime: { type: Number, default: 3 },
     isPublished: { type: Boolean, default: false },
     publishedAt: { type: Date },

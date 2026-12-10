@@ -26,6 +26,7 @@ import { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import axiosInstance from "@/lib/axiosInstance";
 import { DEFAULT_POLICIES, FOOTER_LINKS } from "@/config/brand";
+import { formatWeight } from "@/lib/shipping-calculator";
 
 function Field({ label, children }) {
   return (
@@ -1021,7 +1022,7 @@ function AdminSettings() {
               placeholder="https://yourdomain.com"
             />
             <p className="text-xs text-muted-foreground mt-1">
-              Used for referral links. Set your production domain (e.g. <code>https://mothertatwa.com</code>).
+              Used for referral links. Set your production domain (e.g. <code>https://wellmaats.com</code>).
             </p>
           </Field>
           <Field label="Tagline">
@@ -1255,9 +1256,9 @@ function AdminSettings() {
               )}
               {(form.brands || []).map((b, i) => (
                 <div key={i} className="grid grid-cols-1 sm:grid-cols-[1fr_1fr_36px] gap-2 items-center">
-                  <Input value={b.id} placeholder="e.g. mother-tatwa" className="h-9 rounded-xl border-gray-200 text-sm font-mono text-xs"
+                  <Input value={b.id} placeholder="e.g. wellmaats" className="h-9 rounded-xl border-gray-200 text-sm font-mono text-xs"
                     onChange={(e) => updateList("brands", i, "id", e.target.value)} />
-                  <Input value={b.label} placeholder="e.g. Mother Tatwa" className="h-9 rounded-xl border-gray-200 text-sm"
+                  <Input value={b.label} placeholder="e.g. Wellmaats" className="h-9 rounded-xl border-gray-200 text-sm"
                     onChange={(e) => updateList("brands", i, "label", e.target.value)} />
                   <button type="button" onClick={() => removeListItem("brands", i)}
                     className="w-9 h-9 rounded-xl border border-red-100 text-red-400 hover:bg-red-50 flex items-center justify-center">
@@ -2351,6 +2352,24 @@ function AdminSettings() {
                 </p>
               </div>
 
+              {/* 1 kg Charge */}
+              <div className="space-y-2 p-4 rounded-xl bg-gray-50 border border-gray-200">
+                <Label className="text-xs font-semibold text-gray-700">1 kg Charge (₹)</Label>
+                <div className="relative">
+                  <span className="absolute left-3 top-2.5 text-gray-400 font-bold text-sm">₹</span>
+                  <Input
+                    type="number"
+                    min="0"
+                    value={form?.shippingSettings?.oneKgCharge ?? 95}
+                    onChange={(e) => update("shippingSettings.oneKgCharge", Number(e.target.value))}
+                    className="pl-7 bg-white rounded-xl text-base font-bold"
+                  />
+                </div>
+                <p className="text-[11px] text-muted-foreground">
+                  Charged for packages between the base weight and 1 kg (e.g. ₹95 for up to 1kg).
+                </p>
+              </div>
+
               {/* Additional Charge per kg */}
               <div className="space-y-2 p-4 rounded-xl bg-gray-50 border border-gray-200">
                 <Label className="text-xs font-semibold text-gray-700">Additional Fee per kg (+₹)</Label>
@@ -2365,7 +2384,25 @@ function AdminSettings() {
                   />
                 </div>
                 <p className="text-[11px] text-muted-foreground">
-                  Added for each additional 1000g exceeding the base weight limit.
+                  Added for each whole additional kg beyond the first 1 kg.
+                </p>
+              </div>
+
+              {/* Packaging Overhead % */}
+              <div className="space-y-2 p-4 rounded-xl bg-gray-50 border border-gray-200">
+                <Label className="text-xs font-semibold text-gray-700">Packaging Overhead (%)</Label>
+                <div className="relative">
+                  <Input
+                    type="number"
+                    min="0"
+                    value={form?.shippingSettings?.packagingOverheadPercent ?? 30}
+                    onChange={(e) => update("shippingSettings.packagingOverheadPercent", Number(e.target.value))}
+                    className="pr-8 bg-white rounded-xl text-base font-bold"
+                  />
+                  <span className="absolute right-3 top-2.5 text-gray-400 font-bold text-sm">%</span>
+                </div>
+                <p className="text-[11px] text-muted-foreground">
+                  Added to the cart's total net product weight to get the billable gross (packed) weight.
                 </p>
               </div>
 
@@ -2403,28 +2440,40 @@ function AdminSettings() {
             </div>
 
             {/* Live Calculation Preview Card */}
-            <div className="rounded-xl border border-forest/20 bg-leaf/25 p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-forest text-white flex items-center justify-center shrink-0">
-                  <Scale className="w-5 h-5" />
+            {(() => {
+              const baseCharge = form?.shippingSettings?.baseShippingCharge ?? 70;
+              const baseWeight = form?.shippingSettings?.baseWeightLimitGrams ?? 500;
+              const oneKgCharge = form?.shippingSettings?.oneKgCharge ?? 95;
+              const perKg = form?.shippingSettings?.additionalChargePerKg ?? 40;
+              const overheadPct = form?.shippingSettings?.packagingOverheadPercent ?? 30;
+              const netWeight = 1000; // sample cart: 1kg of net product weight
+              const grossWeight = netWeight * (1 + overheadPct / 100);
+              let billedKg, fee, label;
+              if (grossWeight <= baseWeight) { billedKg = baseWeight / 1000; fee = baseCharge; label = `base charge (≤ ${baseWeight}g)`; }
+              else if (grossWeight <= 1000) { billedKg = 1; fee = oneKgCharge; label = "1 kg charge"; }
+              else { billedKg = Math.ceil(grossWeight / 1000); fee = oneKgCharge + (billedKg - 1) * perKg; label = `1 kg charge + ${billedKg - 1} × ₹${perKg}`; }
+              return (
+                <div className="rounded-xl border border-forest/20 bg-leaf/25 p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-full bg-forest text-white flex items-center justify-center shrink-0">
+                      <Scale className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <p className="text-sm font-bold text-forest">Live Delivery Fee Preview</p>
+                      <p className="text-xs text-muted-foreground">
+                        Cart with {formatWeight(netWeight)} net product weight (+{overheadPct}% packaging = {formatWeight(grossWeight)} gross, billed as {billedKg} kg):
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3 shrink-0">
+                    <div className="text-right">
+                      <span className="text-base font-bold text-forest">₹{Math.round(fee)}</span>
+                      <p className="text-[10px] text-gray-500">{label}</p>
+                    </div>
+                  </div>
                 </div>
-                <div>
-                  <p className="text-sm font-bold text-forest">Live Delivery Fee Preview</p>
-                  <p className="text-xs text-muted-foreground">
-                    Cart value ₹1,800 (below ₹{form?.shippingSettings?.freeDeliveryThreshold ?? 2499}) weighing 1.2 kg package:
-                  </p>
-                </div>
-              </div>
-              <div className="flex items-center gap-3 shrink-0">
-                <div className="text-right">
-                  <span className="text-xs text-muted-foreground line-through mr-1">FREE</span>
-                  <span className="text-base font-bold text-forest">
-                    ₹{(form?.shippingSettings?.baseShippingCharge ?? 70) + 2 * (form?.shippingSettings?.additionalChargePerKg ?? 40)}
-                  </span>
-                  <p className="text-[10px] text-gray-500">Base ₹{form?.shippingSettings?.baseShippingCharge ?? 70} + 2 slabs × ₹{form?.shippingSettings?.additionalChargePerKg ?? 40} (rounded up to 2 kg)</p>
-                </div>
-              </div>
-            </div>
+              );
+            })()}
           </div>
 
           {/* Card 2: Default Brand Manufacturing & Selling Details */}

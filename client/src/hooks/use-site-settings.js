@@ -52,7 +52,6 @@ const DEFAULT_NAV_LINKS = [
 ];
 
 const DEFAULT_BRANDS = [
-  { id: "mother-tatwa", label: "Mother Tatwa" },
   { id: "wellmaats", label: "Wellmaats" },
 ];
 

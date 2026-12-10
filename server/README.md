@@ -1,6 +1,6 @@
-# Mother Tatwa — Backend API
+# Wellmaats — Backend API
 
-Express + MongoDB API for Mother Tatwa (Wellmaats).
+Express + MongoDB API for Wellmaats.
 
 **Live:** https://backend-mother-tatwa.onrender.com  
 **Frontend:** https://frontend-tatwa.onrender.com

@@ -17,7 +17,7 @@ export default function ReferralPage() {
   const dispatch        = useDispatch();
   const { toast }       = useToast();
   const { info, isLoading } = useSelector((s) => s.referral);
-  const { siteUrl }     = useSiteSettings();
+  const { siteUrl, brand } = useSiteSettings();
   const [copied, setCopied] = useState(false);
 
   useEffect(() => { dispatch(fetchReferralInfo()); }, [dispatch]);
@@ -36,7 +36,7 @@ export default function ReferralPage() {
 
   function shareWhatsApp() {
     const text = encodeURIComponent(
-      `🌿 Try Mother Tatwa — 100% Ayurvedic drops!\nUse my link & get ₹${REFERRED_REWARD} OFF your first order 🎁\n\n${referralUrl}`
+      `🌿 Try ${brand.company} — 100% Ayurvedic drops!\nUse my link & get ₹${REFERRED_REWARD} OFF your first order 🎁\n\n${referralUrl}`
     );
     window.open(`https://wa.me/?text=${text}`, "_blank");
   }
@@ -44,7 +44,7 @@ export default function ReferralPage() {
   function shareNative() {
     if (navigator.share) {
       navigator.share({
-        title: "Get ₹50 off on Mother Tatwa!",
+        title: `Get ₹${REFERRED_REWARD} off on ${brand.company}!`,
         text:  `Use my referral link and get ₹${REFERRED_REWARD} off! 🌿`,
         url:   referralUrl,
       });
@@ -206,7 +206,7 @@ export default function ReferralPage() {
             {
               num: "2", emoji: "🛒",
               title: "Friend orders",
-              desc: "Your friend signs up using your link and places their very first order on Mother Tatwa.",
+              desc: `Your friend signs up using your link and places their very first order on ${brand.company}.`,
               color: "from-amber-50 to-orange-50 border-amber-100",
             },
             {

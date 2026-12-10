@@ -1,6 +1,6 @@
 export const BRAND = {
   company: "Wellmaats",
-  name: "Mother Tatwa",
+  name: "Wellmaats",
   tagline: "Nature Cures Life",
   category: "Ayurvedic Wellness & Herbal Drops",
   colors: {
@@ -209,7 +209,6 @@ export const subCategoryOptionsMap = Object.fromEntries(
 export const childCategoryOptionsMap = subCategoryOptionsMap;
 
 export const brandOptionsMap = {
-  "mother-tatwa": "Mother Tatwa",
   "wellmaats": "Wellmaats",
 };
 
@@ -237,9 +236,9 @@ export const HEALTH_BENEFITS = [
 
 export const TESTIMONIALS = [
   { name: "Priya Sharma", city: "Delhi", rating: 5, text: "Immunity Booster drops changed my energy levels in 3 weeks. Truly Ayurvedic quality!", verified: true },
-  { name: "Rahul Verma", city: "Mumbai", rating: 5, text: "Liver Detox Drops helped my digestion. Mother Tatwa feels premium and trustworthy.", verified: true },
+  { name: "Rahul Verma", city: "Mumbai", rating: 5, text: "Liver Detox Drops helped my digestion. Wellmaats feels premium and trustworthy.", verified: true },
   { name: "Anita Desai", city: "Bangalore", rating: 5, text: "Women's Care Drops are gentle and effective. Fast delivery and beautiful packaging.", verified: true },
-  { name: "Dr. Kavita Mehta", city: "Jaipur", rating: 5, text: "I recommend Mother Tatwa to my patients. Clean ingredients and consistent results.", verified: true },
+  { name: "Dr. Kavita Mehta", city: "Jaipur", rating: 5, text: "I recommend Wellmaats to my patients. Clean ingredients and consistent results.", verified: true },
 ];
 
 export const DOCTORS = [
@@ -249,7 +248,7 @@ export const DOCTORS = [
 ];
 
 export const FAQ_ITEMS = [
-  { q: "Are Mother Tatwa products 100% Ayurvedic?", a: "Yes. All formulations use authentic Ayurvedic herbs with no harmful chemicals or artificial preservatives." },
+  { q: "Are Wellmaats products 100% Ayurvedic?", a: "Yes. All formulations use authentic Ayurvedic herbs with no harmful chemicals or artificial preservatives." },
   { q: "How long before I see results?", a: "Most customers notice improvements within 30–60 days of consistent daily use as recommended." },
   { q: "Is COD available?", a: "Yes. Cash on Delivery is available across most pin codes in India." },
   { q: "Can I take drops with other medicines?", a: "Consult your physician before combining with prescription medicines. Our drops are generally safe for daily use." },

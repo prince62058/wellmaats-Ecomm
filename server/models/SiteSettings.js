@@ -49,9 +49,11 @@ const SiteSettingsSchema = new mongoose.Schema(
     shippingSettings: {
       freeDeliveryThreshold: { type: Number, default: 2499 }, // Orders >= ₹2499 get free delivery
       enableWeightBasedShipping: { type: Boolean, default: true },
-      baseShippingCharge: { type: Number, default: 70 },       // Base delivery fee (e.g. ₹70)
+      baseShippingCharge: { type: Number, default: 70 },       // Base delivery fee for up to baseWeightLimitGrams (e.g. ₹70 for 500g)
       baseWeightLimitGrams: { type: Number, default: 500 },    // Up to 500g
-      additionalChargePerKg: { type: Number, default: 40 },    // +₹40 per additional 1000g
+      oneKgCharge: { type: Number, default: 95 },              // Delivery fee for 501g – 1kg
+      additionalChargePerKg: { type: Number, default: 40 },    // +₹40 per whole additional kg beyond 1kg
+      packagingOverheadPercent: { type: Number, default: 30 }, // % added to net weight to get billable gross weight
       flatFallbackDeliveryCharge: { type: Number, default: 70 },
       deliveryNotice: { type: String, default: "Free delivery on all orders above ₹2,499!" },
     },

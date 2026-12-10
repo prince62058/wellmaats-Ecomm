@@ -46,12 +46,16 @@ export function calculateCartTaxBreakdown(items = [], defaultRate = 5, discount 
 }
 export const DEFAULT_SHIPPING_SETTINGS = {
   freeDeliveryThreshold: 2499, enableWeightBasedShipping: true, baseShippingCharge: 70,
-  baseWeightLimitGrams: 500, additionalChargePerKg: 40, flatFallbackDeliveryCharge: 70,
+  baseWeightLimitGrams: 500, oneKgCharge: 95, additionalChargePerKg: 40, flatFallbackDeliveryCharge: 70,
+  packagingOverheadPercent: 30,
   deliveryNotice: 'Free delivery on orders of ₹2,499 or more!',
 };
+// Net weight of the cart — the packaging overhead (see DEFAULT_SHIPPING_SETTINGS.packagingOverheadPercent)
+// is added on top of this, once, to get the billable gross weight (calculateDeliveryCharge).
 export function calculateTotalWeightGrams(items = []) {
   return items.reduce((sum, item) => {
-    const weight = Number(item.grossWeightInGrams) || Number(item.netWeight) * (item.weightUnit === 'kg' ? 1000 : 1) || 250;
+    const netGrams = Number(item.netWeight) * (item.weightUnit === 'kg' ? 1000 : 1);
+    const weight = netGrams > 0 ? netGrams : (Number(item.grossWeightInGrams) || 250);
     return sum + weight * Number(item.quantity ?? 1);
   }, 0);
 }
@@ -61,15 +65,27 @@ export function formatWeight(grams = 0) {
 export function calculateDeliveryCharge(items = [], subtotal = 0, customSettings = {}) {
   const settings = { ...DEFAULT_SHIPPING_SETTINGS, ...(customSettings || {}) };
   const threshold = Number(settings.freeDeliveryThreshold);
-  const weight = calculateTotalWeightGrams(items);
-  // Slabs: up to 500 g, then up to 1 kg, 2 kg, 3 kg, ...
+  const netWeight = calculateTotalWeightGrams(items);
+  const overhead = 1 + (Number(settings.packagingOverheadPercent) || 0) / 100;
+  const weight = netWeight * overhead; // billable gross weight (net + packaging overhead)
+  // Slabs: up to 500 g (base charge), up to 1 kg (one-kg charge), then whole kilograms beyond that.
   const baseWeight = Math.max(1, Number(settings.baseWeightLimitGrams));
-  const billedWeightGrams = weight <= baseWeight ? baseWeight : Math.ceil(weight / 1000) * 1000;
-  const extraSlabs = weight > baseWeight ? Math.ceil(billedWeightGrams / 1000) - Math.floor(baseWeight / 1000) : 0;
   const isFree = items.length > 0 && subtotal >= threshold;
-  const fee = settings.enableWeightBasedShipping
-    ? Number(settings.baseShippingCharge) + extraSlabs * Number(settings.additionalChargePerKg)
-    : Number(settings.flatFallbackDeliveryCharge);
+  let billedWeightGrams, fee;
+  if (!settings.enableWeightBasedShipping) {
+    billedWeightGrams = weight;
+    fee = Number(settings.flatFallbackDeliveryCharge);
+  } else if (weight <= baseWeight) {
+    billedWeightGrams = baseWeight;
+    fee = Number(settings.baseShippingCharge);
+  } else if (weight <= 1000) {
+    billedWeightGrams = 1000;
+    fee = Number(settings.oneKgCharge);
+  } else {
+    billedWeightGrams = Math.ceil(weight / 1000) * 1000;
+    const extraKg = billedWeightGrams / 1000 - 1;
+    fee = Number(settings.oneKgCharge) + extraKg * Number(settings.additionalChargePerKg);
+  }
   return { deliveryCharge: isFree || !items.length ? 0 : roundMoney(fee), isFree,
     amountNeededForFree: Math.max(0, roundMoney(threshold - subtotal)),
     freeDeliveryProgress: threshold > 0 ? Math.min(100, Math.round(subtotal / threshold * 100)) : 100,

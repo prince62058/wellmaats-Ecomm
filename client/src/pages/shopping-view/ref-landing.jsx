@@ -3,10 +3,12 @@ import { useParams, useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { Gift, Leaf, Check, ArrowRight } from "lucide-react";
 import axiosInstance from "@/lib/axiosInstance";
+import { useSiteSettings } from "@/hooks/use-site-settings";
 
 export default function RefLanding() {
   const { code }      = useParams();
   const navigate      = useNavigate();
+  const { brand }     = useSiteSettings();
   const [name, setName] = useState("");
   const [valid, setValid] = useState(null);
 
@@ -43,7 +45,7 @@ export default function RefLanding() {
             </h1>
             {valid && name && (
               <p className="text-white/80 text-sm">
-                <strong className="text-[#c8963e]">{name}</strong> invited you to Mother Tatwa
+                <strong className="text-[#c8963e]">{name}</strong> invited you to {brand.company}
               </p>
             )}
           </div>
@@ -59,7 +61,7 @@ export default function RefLanding() {
 
           <div className="bg-gradient-to-r from-forest-50 to-forest-50 rounded-2xl p-4 text-center border border-forest-100">
             <p className="text-3xl font-bold text-forest">₹50 OFF</p>
-            <p className="text-sm text-muted-foreground mt-1">on your first order at Mother Tatwa</p>
+            <p className="text-sm text-muted-foreground mt-1">on your first order at {brand.company}</p>
           </div>
 
           <div className="space-y-3">
@@ -94,7 +96,7 @@ export default function RefLanding() {
 
           <div className="flex items-center justify-center gap-2 text-xs text-muted-foreground">
             <Leaf className="w-3.5 h-3.5 text-forest" />
-            Mother Tatwa · Nature Cures Life
+            {brand.company} · {brand.tagline || "Nature Cures Life"}
           </div>
         </div>
       </div>

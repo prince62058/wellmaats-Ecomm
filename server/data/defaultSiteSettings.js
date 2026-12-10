@@ -2,7 +2,7 @@ module.exports = {
   key: "site",
   brand: {
     company: "Wellmaats",
-    name: "Mother Tatwa",
+    name: "Wellmaats",
     tagline: "Nature Cures Life",
     category: "Ayurvedic Wellness & Herbal Drops",
     logo: "/wellmaats-logo.png",
@@ -418,7 +418,7 @@ module.exports = {
       ],
     },
   ],
-  brands: [{ id: "mother-tatwa", label: "Mother Tatwa" }],
+  brands: [{ id: "wellmaats", label: "Wellmaats" }],
   footerLinks: {
     company: [
       { label: "About Us", href: "/about-us" },
@@ -606,7 +606,7 @@ module.exports = {
     { name: "Dr. Vikram Singh", title: "Ayurvedic Expert", exp: "20+ years", specialty: "Immunity & Respiratory Care" },
   ],
   faq: [
-    { q: "Are Mother Tatwa products 100% Ayurvedic?", a: "Yes. All formulations use authentic Ayurvedic herbs with no harmful chemicals." },
+    { q: "Are Wellmaats products 100% Ayurvedic?", a: "Yes. All formulations use authentic Ayurvedic herbs with no harmful chemicals." },
     { q: "How long before I see results?", a: "Most customers notice improvements within 30–60 days of consistent daily use." },
     { q: "Is COD available?", a: "Yes. Cash on Delivery is available across most pin codes in India." },
     { q: "What is the dosage?", a: "Typically 10–15 drops twice daily in water or as directed on the label." },

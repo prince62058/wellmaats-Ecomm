@@ -4,9 +4,16 @@ import { Navigate, useLocation } from "react-router-dom";
 const PUBLIC_SHOP = ["/shop/home", "/shop/listing", "/shop/product", "/shop/search",
                      "/shop/best-sellers", "/shop/offer-zone", "/blogs"];
 
-function CheckAuth({ isAuthenticated, user, children }) {
+function CheckAuth({ isAuthenticated, isLoading, user, children }) {
   const location = useLocation();
   const path = location.pathname;
+
+  // Wait for the initial auth check to resolve before deciding to redirect.
+  // Otherwise a hard refresh/direct link briefly sees isAuthenticated=false,
+  // redirects to /auth/login, and once the real session loads a moment later
+  // that stale redirect bounces the user again (e.g. admins end up on
+  // /admin/dashboard instead of staying on the shop page they requested).
+  if (isLoading) return <>{children}</>;
 
   // Auth pages → redirect if already logged in
   if (isAuthenticated && (path.includes("/login") || path.includes("/register"))) {

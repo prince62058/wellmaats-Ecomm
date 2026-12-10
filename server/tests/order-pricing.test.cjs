@@ -23,14 +23,14 @@ test('order and gateway use catalog flash price, reverse GST and delivery rather
  const res=await request();
  assert.equal(res.statusCode,201);
  assert.equal(created.subTotal,800); assert.equal(created.taxableAmount,761.90); assert.equal(created.gstAmount,38.10);
- assert.equal(created.deliveryCharges,70); assert.equal(created.totalAmount,870); assert.equal(gatewayAmount,87000);
+ assert.equal(created.deliveryCharges,95); assert.equal(created.totalAmount,895); assert.equal(gatewayAmount,89500);
  assert.equal(created.cartItems[0].hsnCode,'3004'); assert.equal(created.cartItems[0].price,800);
 });
 test('coupon is validated and allocated before GST; arbitrary client discount is ignored',async()=>{
  coupon={code:'SAVE10',isActive:true,discountType:'percentage',discountAmount:10,minOrderAmount:0,userUsageLimit:1,usedBy:[]};
  const res=await request({couponDetails:{couponCode:'SAVE10',couponDiscount:799}});
  assert.equal(res.statusCode,201); assert.equal(created.couponDetails.couponDiscount,80);
- assert.equal(created.taxableAmount,685.71); assert.equal(created.gstAmount,34.29); assert.equal(created.totalAmount,790); assert.equal(gatewayAmount,79000);
+ assert.equal(created.taxableAmount,685.71); assert.equal(created.gstAmount,34.29); assert.equal(created.totalAmount,815); assert.equal(gatewayAmount,81500);
 });
 test('ineligible coupon cannot proceed to payment',async()=>{
  coupon={code:'EXPIRED',isActive:false};

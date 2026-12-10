@@ -11,7 +11,7 @@ import {
 import ProductImageUpload from "./image-upload";
 import { getDiscountPercent, toDatetimeLocalValue, getSellingPrice } from "@/lib/product-offers";
 import { useState, useRef } from "react";
-import { Plus, Check, X, Building2, Scale, Package, ShieldCheck, Sparkles } from "lucide-react";
+import { Plus, Check, X, Building2, Scale, Package, ShieldCheck, Sparkles, Boxes } from "lucide-react";
 import DynamicIcon from "@/components/common/dynamic-icon";
 import RichTextEditor from "@/components/common/RichTextEditor";
 
@@ -89,6 +89,102 @@ function QuickAddSelect({ value, onValueChange, options = [], placeholder, onAdd
   );
 }
 
+/* ── Package / Combo builder: link real products + qty, inventory-linked ─ */
+function PackageItemPicker({ items = [], allProducts = [], onChange }) {
+  const [selectedId, setSelectedId] = useState("");
+  const [qty, setQty] = useState("1");
+
+  const selectable = allProducts.filter((p) => !p.isPackage && !items.some((i) => i.productId === p._id));
+
+  function addItem(e) {
+    e.preventDefault();
+    const product = allProducts.find((p) => p._id === selectedId);
+    if (!product) return;
+    const newItem = {
+      productId: product._id,
+      title: product.title,
+      qty: Math.max(1, Number(qty) || 1),
+      sizeValue: product.sizeValue || "",
+      sizeUnit: product.sizeUnit || "",
+    };
+    onChange([...items, newItem]);
+    setSelectedId("");
+    setQty("1");
+  }
+
+  function removeItem(productId) {
+    onChange(items.filter((i) => i.productId !== productId));
+  }
+
+  const availability = items.length
+    ? Math.max(0, Math.min(...items.map((item) => {
+        const product = allProducts.find((p) => p._id === item.productId);
+        const stock = Number(product?.totalStock) || 0;
+        return Math.floor(stock / Math.max(1, Number(item.qty) || 1));
+      })))
+    : 0;
+
+  return (
+    <div className="space-y-3">
+      <div className="flex gap-2 items-end bg-white p-3 rounded-xl border border-forest/15">
+        <div className="flex-1 space-y-1">
+          <Label className="text-xs font-semibold">Product</Label>
+          <Select value={selectedId} onValueChange={setSelectedId}>
+            <SelectTrigger className="bg-white rounded-xl"><SelectValue placeholder="Select a product to include" /></SelectTrigger>
+            <SelectContent>
+              {selectable.map((p) => (
+                <SelectItem key={p._id} value={p._id}>{p.title} ({p.sizeValue} {p.sizeUnit})</SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+        <div className="w-24 space-y-1">
+          <Label className="text-xs font-semibold">Qty</Label>
+          <Input type="number" min="1" value={qty} onChange={(e) => setQty(e.target.value)} className="bg-white rounded-xl" />
+        </div>
+        <button type="button" onClick={addItem} disabled={!selectedId}
+          className="h-10 px-4 rounded-xl bg-forest text-white font-semibold text-sm disabled:opacity-40 shrink-0">
+          Add
+        </button>
+      </div>
+
+      {items.length > 0 && (
+        <div className="rounded-xl border border-forest/15 overflow-hidden">
+          <table className="w-full text-sm">
+            <thead className="bg-forest/5 text-xs uppercase text-forest/70">
+              <tr>
+                <th className="text-left px-3 py-2">Product Name</th>
+                <th className="text-left px-3 py-2">Qty</th>
+                <th className="text-left px-3 py-2">Pack Size</th>
+                <th className="px-3 py-2"></th>
+              </tr>
+            </thead>
+            <tbody>
+              {items.map((item) => (
+                <tr key={item.productId} className="border-t border-forest/10">
+                  <td className="px-3 py-2">{item.title}</td>
+                  <td className="px-3 py-2">{item.qty}</td>
+                  <td className="px-3 py-2">{item.sizeValue} {item.sizeUnit}</td>
+                  <td className="px-3 py-2 text-right">
+                    <button type="button" onClick={() => removeItem(item.productId)} className="text-red-600 hover:text-red-800">
+                      <X className="w-4 h-4" />
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      <div className="flex items-center justify-between bg-leaf/30 border border-forest/20 rounded-xl px-4 py-2.5 text-xs">
+        <span className="font-semibold text-forest">Package can be assembled from current stock:</span>
+        <span className="font-bold text-forest">{availability} available</span>
+      </div>
+    </div>
+  );
+}
+
 function AdminProductForm({
   formData,
   setFormData,
@@ -106,6 +202,7 @@ function AdminProductForm({
   defaultManufacturingDetails = {},
   productTypes = [], packagingUnits = [], onAddProductType, onAddPackagingUnit,
   submitError = "",
+  allProducts = [],
 }) {
   const [localExtraSubs, setLocalExtraSubs] = useState({});
 
@@ -339,34 +436,85 @@ function AdminProductForm({
         </div>
       </section>
 
-      {/* Packaging Size — own section, full width */}
-      <section className="space-y-3 p-5 rounded-2xl bg-[#f9fafb] border border-forest/15">
-        <div className="flex items-center gap-2 border-b border-forest/10 pb-2">
-          <Package className="w-4 h-4 text-forest" />
-          <h3 className="text-sm font-semibold text-forest uppercase tracking-wide">
-            Packaging Size
-          </h3>
-        </div>
-        <div className="space-y-2">
-          <Label className="text-xs font-semibold">Pack Size (Qty &amp; Unit) *</Label>
-          <div className="flex gap-3">
-            <Input
-              type="number" min="0.01" step="any"
-              value={formData.sizeValue || ""}
-              onChange={(e) => setField("sizeValue", e.target.value)}
-              placeholder="e.g. 60, 200"
-              className="flex-1 h-11 rounded-xl bg-white text-base"
-            />
-            <div className="flex-1">
-              <QuickAddSelect value={formData.sizeUnit || "Capsules"}
-                onValueChange={(v) => setField("sizeUnit", v)} addLabel="Unit"
-                options={[...new Set(["Capsules", "Tablets", "ml", "gm", "kg", "l", "Pieces", "Pack", ...packagingUnits])].map(v => ({ id: v, label: v }))}
-                onAddNew={(v) => { setField("sizeUnit", v); onAddPackagingUnit?.(v); }} />
-            </div>
+      {/* Package / Combo Builder */}
+      <section className="space-y-4 p-5 rounded-2xl bg-[#f9fafb] border border-forest/15">
+        <div className="flex items-center justify-between border-b border-forest/10 pb-2">
+          <div className="flex items-center gap-2">
+            <Boxes className="w-4 h-4 text-forest" />
+            <h3 className="text-sm font-semibold text-forest uppercase tracking-wide">
+              Package / Combo
+            </h3>
           </div>
-          <p className="text-[11px] text-muted-foreground">Shown to buyers: {formData.sizeValue || "60"} {formData.sizeUnit || "Capsules"}</p>
+          <label className="flex items-center gap-2 text-xs font-semibold text-forest cursor-pointer">
+            <input
+              type="checkbox"
+              checked={!!formData.isPackage}
+              onChange={(e) => {
+                const checked = e.target.checked;
+                setFormData((prev) => ({
+                  ...prev,
+                  isPackage: checked,
+                  productType: checked ? "Combo" : prev.productType,
+                  sizeValue: checked ? String((prev.packageItems || []).length) : prev.sizeValue,
+                  sizeUnit: checked ? "Products" : prev.sizeUnit,
+                }));
+              }}
+              className="w-4 h-4 accent-forest"
+            />
+            This is a Package / Combo
+          </label>
         </div>
+
+        {formData.isPackage && (
+          <>
+            <p className="text-xs text-muted-foreground">
+              Link the real products included in this combo. Selling one package deducts stock from each linked
+              product below automatically — the package itself has no separate stock.
+            </p>
+            <PackageItemPicker
+              items={formData.packageItems || []}
+              allProducts={allProducts}
+              onChange={(items) => setFormData((prev) => ({
+                ...prev,
+                packageItems: items,
+                sizeValue: String(items.length),
+                sizeUnit: "Products",
+              }))}
+            />
+          </>
+        )}
       </section>
+
+      {/* Packaging Size — own section, full width (hidden for packages, derived from included products) */}
+      {!formData.isPackage && (
+        <section className="space-y-3 p-5 rounded-2xl bg-[#f9fafb] border border-forest/15">
+          <div className="flex items-center gap-2 border-b border-forest/10 pb-2">
+            <Package className="w-4 h-4 text-forest" />
+            <h3 className="text-sm font-semibold text-forest uppercase tracking-wide">
+              Packaging Size
+            </h3>
+          </div>
+          <div className="space-y-2">
+            <Label className="text-xs font-semibold">Pack Size (Qty &amp; Unit) *</Label>
+            <div className="flex gap-3">
+              <Input
+                type="number" min="0.01" step="any"
+                value={formData.sizeValue || ""}
+                onChange={(e) => setField("sizeValue", e.target.value)}
+                placeholder="e.g. 60, 200"
+                className="flex-1 h-11 rounded-xl bg-white text-base"
+              />
+              <div className="flex-1">
+                <QuickAddSelect value={formData.sizeUnit || "Capsules"}
+                  onValueChange={(v) => setField("sizeUnit", v)} addLabel="Unit"
+                  options={[...new Set(["Capsules", "Tablets", "ml", "gm", "kg", "l", "Pieces", "Pack", ...packagingUnits])].map(v => ({ id: v, label: v }))}
+                  onAddNew={(v) => { setField("sizeUnit", v); onAddPackagingUnit?.(v); }} />
+              </div>
+            </div>
+            <p className="text-[11px] text-muted-foreground">Shown to buyers: {formData.sizeValue || "60"} {formData.sizeUnit || "Capsules"}</p>
+          </div>
+        </section>
+      )}
 
       {/* Delivery Weight & Cartage Calculation — separate section */}
       <section className="space-y-4 p-5 rounded-2xl bg-[#f9fafb] border border-forest/15">
@@ -380,6 +528,24 @@ function AdminProductForm({
         <div className="flex items-center justify-between bg-white rounded-xl border border-forest/15 px-4 py-2.5">
           <span className="text-xs font-semibold text-muted-foreground">Minimum Package Weight (store-wide, set in Settings)</span>
           <span className="text-sm font-bold text-forest">500 gm</span>
+        </div>
+
+        <div className="space-y-2 p-3.5 rounded-xl bg-amber-50 border border-amber-200">
+          <Label className="text-xs font-semibold flex items-center justify-between">
+            <span>Net Weight (gm)</span>
+            <span className="text-[10px] text-amber-700 font-bold">Drives Delivery Charge</span>
+          </Label>
+          <Input
+            type="number" min="0" step="any"
+            value={formData.netWeight || ""}
+            onChange={(e) => setField("netWeight", e.target.value)}
+            placeholder="Actual product net weight, e.g. 250"
+            className="rounded-xl bg-white"
+          />
+          <p className="text-[11px] text-amber-800">
+            Delivery fee is calculated from the cart's total <strong>net weight</strong> (+ packaging overhead % set in
+            Settings) — not the gross weight below. Keep this accurate for correct shipping charges.
+          </p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -425,8 +591,8 @@ function AdminProductForm({
 
         <div className="space-y-2">
           <Label className="text-xs font-semibold flex items-center justify-between">
-            <span>Gross Delivery Weight *</span>
-            <span className="text-[10px] text-forest font-bold">For Delivery Fee</span>
+            <span>Gross Package Weight *</span>
+            <span className="text-[10px] text-muted-foreground font-bold">Reference / label only</span>
           </Label>
           <div className="flex gap-2 items-center">
             <Input
@@ -481,7 +647,14 @@ function AdminProductForm({
           </div>
           <div className="space-y-2">
             <Label>Stock Quantity *</Label>
-            <Input type="number" min="0" value={formData.totalStock} onChange={(e) => setField("totalStock", e.target.value)} />
+            {formData.isPackage ? (
+              <>
+                <Input type="number" value={formData.totalStock || 0} disabled className="bg-gray-50 text-muted-foreground" />
+                <p className="text-[11px] text-muted-foreground">Auto-computed from linked products' stock — saved automatically.</p>
+              </>
+            ) : (
+              <Input type="number" min="0" value={formData.totalStock} onChange={(e) => setField("totalStock", e.target.value)} />
+            )}
           </div>
           <div className="space-y-2">
             <Label>Average Rating</Label>

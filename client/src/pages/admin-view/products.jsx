@@ -65,6 +65,9 @@ const initialFormData = {
   sellerAddress: "",
   customerCareContact: "",
   countryOfOrigin: "India",
+  // Package / Combo
+  isPackage: false,
+  packageItems: [],
 };
 
 function AdminProducts() {
@@ -182,6 +185,18 @@ function AdminProducts() {
       perUnitWeightGrams: Number(data.perUnitWeightGrams || 0),
       perUnitCartage: Number(data.perUnitCartage || 0),
 
+      // Package / Combo
+      isPackage: data.isPackage === true || data.isPackage === "true",
+      packageItems: Array.isArray(data.packageItems)
+        ? data.packageItems.map((item) => ({
+            productId: item.productId,
+            title: item.title || "",
+            qty: Math.max(1, Number(item.qty) || 1),
+            sizeValue: item.sizeValue || "",
+            sizeUnit: item.sizeUnit || "",
+          }))
+        : [],
+
       // Tax & GST Compliance
       gstRate: data.gstRate !== "" && data.gstRate != null ? Number(data.gstRate) : 5,
       hsnCode: data.hsnCode || "3004",
@@ -250,8 +265,11 @@ function AdminProducts() {
   }
 
   function isFormValid() {
-    const required = ["title", "description", "category", "brand", "price", "totalStock"];
+    const required = formData.isPackage
+      ? ["title", "description", "category", "brand", "price"]
+      : ["title", "description", "category", "brand", "price", "totalStock"];
     return required.every((key) => formData[key] !== "" && formData[key] != null)
+      && (!formData.isPackage || (formData.packageItems || []).length > 0)
       && Number(formData.grossWeightInGrams) > 0
       && Number(formData.sizeValue) > 0 && Boolean(formData.sizeUnit)
       && Number(formData.price) > 0
@@ -362,6 +380,7 @@ function AdminProducts() {
             isValid={isFormValid()}
             saving={saving}
             submitError={submitError}
+            allProducts={(productList || []).filter((p) => p._id !== currentEditedId)}
             onAddMainCategory={onAddMainCategory}
             onAddCategory={onAddCategory}
             onAddSubCategory={onAddSubCategory}

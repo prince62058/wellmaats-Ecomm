@@ -51,6 +51,8 @@ function AdminProductTile({
       grossWeightInGrams: product.grossWeightInGrams != null ? String(product.grossWeightInGrams) : "250",
       perUnitWeightGrams: product.perUnitWeightGrams != null ? String(product.perUnitWeightGrams) : "",
       perUnitCartage: product.perUnitCartage != null ? String(product.perUnitCartage) : "",
+      isPackage: product.isPackage || false,
+      packageItems: Array.isArray(product.packageItems) ? product.packageItems : [],
       gstRate: product.gstRate != null ? String(product.gstRate) : "5",
       hsnCode: product.hsnCode || "3004",
       manufacturedBy: product.manufacturingDetails?.manufacturedBy || product.manufacturedBy || "",
@@ -74,6 +76,11 @@ function AdminProductTile({
 
         {/* Overlay badges — top left */}
         <div className="absolute top-2.5 left-2.5 flex flex-col gap-1.5 items-start max-w-[90%]">
+          {product?.isPackage && (
+            <span className="bg-purple-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
+              📦 Package · {product.packageItems?.length || 0} products
+            </span>
+          )}
           {flash && (
             <span className="flex items-center gap-1 bg-red-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
               <Zap className="w-2.5 h-2.5" /> {product?.offerLabel || "Flash"}

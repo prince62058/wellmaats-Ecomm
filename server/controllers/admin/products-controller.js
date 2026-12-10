@@ -1,5 +1,18 @@
 const { imageUploadUtil } = require("../../helpers/spaces");
 const Product = require("../../models/Product");
+const { computePackageStock } = require("../../helpers/package-stock");
+
+function normalizePackageItems(packageItems) {
+  return (Array.isArray(packageItems) ? packageItems : [])
+    .filter((item) => item && item.productId)
+    .map((item) => ({
+      productId: item.productId,
+      title: item.title || "",
+      qty: Math.max(1, Number(item.qty) || 1),
+      sizeValue: item.sizeValue || "",
+      sizeUnit: item.sizeUnit || "",
+    }));
+}
 
 const handleImageUpload = async (req, res) => {
   try {
@@ -69,8 +82,6 @@ function validateProductInput(data) {
 //add a new product
 const addProduct = async (req, res) => {
   try {
-    const validationError = validateProductInput(req.body);
-    if (validationError) return res.status(400).json({ success: false, message: validationError });
     const {
       image,
       images,
@@ -107,7 +118,16 @@ const addProduct = async (req, res) => {
       hsnCode,
       isTaxInclusive,
       manufacturingDetails,
+      isPackage,
+      packageItems,
     } = req.body;
+
+    const isPkg = isPackage === true || isPackage === "true";
+    const normalizedPackageItems = isPkg ? normalizePackageItems(packageItems) : [];
+    const effectiveStock = isPkg ? await computePackageStock(normalizedPackageItems) : totalStock;
+
+    const validationError = validateProductInput({ ...req.body, totalStock: effectiveStock });
+    if (validationError) return res.status(400).json({ success: false, message: validationError });
 
     const normalizedImages = Array.isArray(images)
       ? images.filter(Boolean)
@@ -131,7 +151,7 @@ const addProduct = async (req, res) => {
       price,
       salePrice,
       flashSalePrice,
-      totalStock,
+      totalStock: effectiveStock,
       averageReview,
       ingredients,
       benefits,
@@ -141,7 +161,7 @@ const addProduct = async (req, res) => {
       isFlashSale: isFlashSale === true || isFlashSale === "true",
       flashSaleEndsAt: flashSaleEndsAt || null,
       offerLabel: offerLabel || "Flash Sale",
-      productType: productType || "Capsule",
+      productType: isPkg ? "Combo" : (productType || "Capsule"),
       sizeValue: sizeValue || "",
       sizeUnit: sizeUnit || "",
       netWeight: netWeight !== "" && netWeight != null ? Number(netWeight) : 0,
@@ -153,6 +173,8 @@ const addProduct = async (req, res) => {
       hsnCode: hsnCode || "3004",
       isTaxInclusive: true,
       manufacturingDetails: manufacturingDetails || {},
+      isPackage: isPkg,
+      packageItems: normalizedPackageItems,
     });
 
     await newlyCreatedProduct.save();
@@ -227,6 +249,8 @@ const editProduct = async (req, res) => {
       hsnCode,
       isTaxInclusive,
       manufacturingDetails,
+      isPackage,
+      packageItems,
     } = req.body;
 
     let findProduct = await Product.findById(id);
@@ -236,7 +260,13 @@ const editProduct = async (req, res) => {
         message: "Product not found",
       });
 
-    const validationError = validateProductInput({ ...findProduct.toObject(), ...req.body });
+    const isPkg = isPackage !== undefined ? (isPackage === true || isPackage === "true") : findProduct.isPackage;
+    const normalizedPackageItems = isPkg
+      ? (packageItems !== undefined ? normalizePackageItems(packageItems) : findProduct.packageItems)
+      : [];
+    const effectiveStock = isPkg ? await computePackageStock(normalizedPackageItems) : totalStock;
+
+    const validationError = validateProductInput({ ...findProduct.toObject(), ...req.body, totalStock: effectiveStock });
     if (validationError) return res.status(400).json({ success: false, message: validationError });
     findProduct.isTaxInclusive = true;
     findProduct.title = title ?? findProduct.title;
@@ -249,7 +279,10 @@ const editProduct = async (req, res) => {
     findProduct.price = price === "" ? 0 : price ?? findProduct.price;
     findProduct.salePrice =
       salePrice === "" ? 0 : salePrice ?? findProduct.salePrice;
-    findProduct.totalStock = totalStock ?? findProduct.totalStock;
+    findProduct.totalStock = effectiveStock ?? findProduct.totalStock;
+    findProduct.isPackage = isPkg;
+    findProduct.packageItems = normalizedPackageItems;
+    if (isPkg) findProduct.productType = "Combo";
     if (flashSalePrice !== undefined) findProduct.flashSalePrice = Number(flashSalePrice || 0);
 
     if (images !== undefined) {
