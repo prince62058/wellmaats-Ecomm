@@ -1,5 +1,5 @@
 import { useOfferClock } from "@/hooks/use-offer-clock";
-import { getSellingPrice } from "@/lib/product-offers";
+import { getSellingPrice, roundMoney } from "@/lib/product-offers";
 import { Card, CardContent, CardFooter } from "../ui/card";
 import { Button } from "../ui/button";
 import { useSiteSettings, resolveProductImage } from "@/hooks/use-site-settings";
@@ -39,7 +39,7 @@ function ShoppingProductTile({ product, handleGetProductDetails, handleAddtoCart
 
   const price = getSellingPrice(product);
   const discount = getDiscountPercent(product);
-  const savings = Math.max(0, Number(product?.price || 0) - price);
+  const savings = roundMoney(Math.max(0, Number(product?.price || 0) - price));
   const categoryName = categoryOptionsMap[product?.category] || product?.category?.replace(/-/g, " ") || "Wellness";
 
   function handleWishlist(e) {

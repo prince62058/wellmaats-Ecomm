@@ -49,7 +49,7 @@ export default function AuthLayout() {
 
         <div className="relative z-10 flex flex-col justify-center h-full px-8 lg:px-12 py-10 max-w-[52%]">
           <p className="text-[11px] font-bold tracking-[0.28em] uppercase mb-3 text-[#C8A54A]">
-            {brand.name || "Wellmaats"} · Drops
+            {brand.name || "Wellmaats"} · Aarogya Life
           </p>
           <h1 className="font-display font-bold text-[#0c6534] leading-[1.08] text-[clamp(2.2rem,3.2vw,3.4rem)] mb-3">
             Nature
@@ -94,7 +94,7 @@ export default function AuthLayout() {
                 </p>
                 <div className="flex items-center justify-center gap-2 my-0.5">
                   <span className="h-px w-5 bg-[#C8A54A]" />
-                  <p className="text-[10px] font-bold tracking-[0.4em] uppercase text-[#C8A54A]">Drops</p>
+                  <p className="text-[10px] font-bold tracking-[0.4em] uppercase text-[#C8A54A]">Aarogya Life</p>
                   <span className="h-px w-5 bg-[#C8A54A]" />
                 </div>
                 <p className="text-[11px] italic text-[#C8A54A]">

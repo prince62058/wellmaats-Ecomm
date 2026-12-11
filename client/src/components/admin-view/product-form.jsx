@@ -9,7 +9,7 @@ import {
   SelectValue,
 } from "../ui/select";
 import ProductImageUpload from "./image-upload";
-import { getDiscountPercent, toDatetimeLocalValue, getSellingPrice } from "@/lib/product-offers";
+import { getDiscountPercent, toDatetimeLocalValue, getSellingPrice, roundMoney } from "@/lib/product-offers";
 import { useState, useRef } from "react";
 import { Plus, Check, X, Building2, Scale, Package, ShieldCheck, Sparkles, Boxes } from "lucide-react";
 import DynamicIcon from "@/components/common/dynamic-icon";
@@ -245,7 +245,7 @@ function AdminProductForm({
 
   const salePriceNum = Number(formData.salePrice);
   const mrpNum = Number(formData.price);
-  const savings = salePriceNum > 0 && mrpNum > salePriceNum ? mrpNum - salePriceNum : 0;
+  const savings = salePriceNum > 0 && mrpNum > salePriceNum ? roundMoney(mrpNum - salePriceNum) : 0;
 
   const currentImages = Array.isArray(formData.images)
     ? formData.images

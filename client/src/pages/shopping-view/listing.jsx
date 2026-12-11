@@ -155,10 +155,10 @@ function ShoppingListing() {
 
   const pageTitle =
     activeSubCategories.length === 1
-      ? subCategoryOptionsMap[activeSubCategories[0]] || "Shop All Drops"
+      ? subCategoryOptionsMap[activeSubCategories[0]] || "Shop All Products"
       : activeCategories.length === 1
-      ? categoryOptionsMap[activeCategories[0]] || "Shop All Drops"
-      : "Shop All Drops";
+      ? categoryOptionsMap[activeCategories[0]] || "Shop All Products"
+      : "Shop All Products";
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-leaf via-white to-leaf/20">

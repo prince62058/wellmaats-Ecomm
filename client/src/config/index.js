@@ -135,6 +135,8 @@ export const addProductFormElements = getAddProductFormElements();
 export const shoppingViewHeaderMenuItems = [
   { id: "home", label: "Home", path: "/shop/home" },
   { id: "products", label: "Shop All", path: "/shop/listing" },
+  { id: "blogs", label: "Blogs", path: "/blogs" },
+  { id: "track-order", label: "Track Order", path: "/shop/account" },
 ];
 
 export { categoryOptionsMap, brandOptionsMap };

@@ -94,8 +94,8 @@ const DEFAULT_PRODUCT_BADGES = [
 ];
 
 const DEFAULT_HOW_IT_WORKS = [
-  { emoji: "🌿", tag: "Step 01", title: "Browse & Choose",    desc: "Explore 12+ Ayurvedic drops by wellness need — immunity, gut, stress & more." },
-  { emoji: "🛒", tag: "Step 02", title: "Add to Cart",        desc: "Pick your drops, secure checkout with Razorpay — UPI, cards & wallets." },
+  { emoji: "🌿", tag: "Step 01", title: "Browse & Choose",    desc: "Explore 28+ wellness products for daily needs — immunity, gut, stress & more." },
+  { emoji: "🛒", tag: "Step 02", title: "Add to Cart",        desc: "Pick your product, secure checkout with Razorpay — UPI, cards & wallets." },
   { emoji: "🚚", tag: "Step 03", title: "Wellness Delivered", desc: "Pan-India express delivery. Start your daily Ayurvedic routine at home." },
 ];
 

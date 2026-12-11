@@ -23,7 +23,7 @@ function FlashSaleSection({ products, handleGetProductDetails, handleAddtoCart }
             <h2 className="font-display text-3xl md:text-4xl font-bold text-white">
               ⚡ Flash Sale
             </h2>
-            <p className="text-white/80 text-sm mt-1">Grab Ayurvedic drops at special prices — hurry!</p>
+            <p className="text-white/80 text-sm mt-1">Grab wellness products at special prices — hurry!</p>
           </div>
           <Link to="/shop/listing?offers=flashSale">
             <Button variant="secondary" className="bg-white text-red-600 hover:bg-white/90 font-semibold">

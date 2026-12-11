@@ -1,7 +1,7 @@
 import RichText from "@/components/common/rich-text";
 import { useOfferClock } from "@/hooks/use-offer-clock";
 import { cleanRichText } from "@/lib/rich-text";
-import { getSellingPrice, getUnitPrice, getUnitLabel } from "@/lib/product-offers";
+import { getSellingPrice, getUnitPrice, getUnitLabel, roundMoney } from "@/lib/product-offers";
 import { Avatar, AvatarFallback } from "../ui/avatar";
 import { Button } from "../ui/button";
 import { Dialog, DialogContent } from "../ui/dialog";
@@ -239,7 +239,7 @@ function ProductDetailsDialog({ open, setOpen, productDetails }) {
                   <span className="text-lg line-through text-muted-foreground">MRP ₹{productDetails?.price}</span>
                   {discount > 0 && (
                     <span className="text-sm font-bold text-red-600 bg-red-50 px-2 py-1 rounded-lg">
-                      {discount}% OFF — You save ₹{productDetails.price - price}
+                      {discount}% OFF — You save ₹{roundMoney(productDetails.price - price)}
                     </span>
                   )}
                 </>

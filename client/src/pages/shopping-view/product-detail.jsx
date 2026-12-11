@@ -21,7 +21,7 @@ import {
   ChevronLeft, Play,
 } from "lucide-react";
 import RichText from "@/components/common/rich-text";
-import { getSellingPrice, getUnitPrice, getUnitLabel } from "@/lib/product-offers";
+import { getSellingPrice, getUnitPrice, getUnitLabel, roundMoney } from "@/lib/product-offers";
 import ShoppingProductTile from "@/components/shopping-view/product-tile";
 import axiosInstance from "@/lib/axiosInstance";
 import { useLoginModal } from "@/context/LoginModalContext";
@@ -105,7 +105,7 @@ export default function ProductDetailPage() {
   const p = product;
   const price = getSellingPrice(p);
   const discount = getDiscountPercent(p);
-  const savings = Math.max(0, Number(p?.price || 0) - price);
+  const savings = roundMoney(Math.max(0, Number(p?.price || 0) - price));
   const flashActive = isFlashSaleActive(p);
   const timeLeft = flashActive && p?.flashSaleEndsAt ? getTimeLeft(p.flashSaleEndsAt) : null;
   const categoryName = categoryOptionsMap[p?.category] || p?.category?.replace(/-/g, " ") || "Wellness";
