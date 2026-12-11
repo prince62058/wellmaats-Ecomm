@@ -14,6 +14,7 @@ import {
   ShoppingBag,
   Search,
   X,
+  Package,
 } from "lucide-react";
 import { useLoginModal } from "@/context/LoginModalContext";
 import MegaMenu from "./mega-menu";
@@ -37,6 +38,7 @@ import UserCartWrapper from "./cart-wrapper";
 import HeaderSearch from "./header-search";
 import { useEffect, useRef, useState } from "react";
 import { fetchCartItems } from "@/store/shop/cart-slice";
+import { fetchAllFilteredProducts } from "@/store/shop/products-slice";
 
 function navLinkAccent(href = "", label = "") {
   const key = `${href} ${label}`.toLowerCase();
@@ -84,8 +86,27 @@ function navLinkAccent(href = "", label = "") {
 
 function MenuItems({ onNavigate, light, mobile = false }) {
   const navigate = useNavigate();
+  const dispatch = useDispatch();
   const { mainCategories, productCategories } = useSiteSettings();
+  const { productList } = useSelector((state) => state.shopProducts);
   const [wellnessOpen, setWellnessOpen] = useState(false);
+  const [packagesOpen, setPackagesOpen] = useState(false);
+  const packages = (productList || []).filter((p) => p.isPackage);
+
+  // Packages menu needs the product list even on pages (checkout, account, etc.)
+  // that don't already fetch it themselves. Runs once on mount only — refetching
+  // on every empty productList would loop forever if the catalog is genuinely empty.
+  useEffect(() => {
+    if (!productList || productList.length === 0) {
+      dispatch(fetchAllFilteredProducts({ filterParams: {}, sortParams: "price-lowtohigh" }));
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  function goProduct(productId) {
+    navigate(`/shop/product/${productId}`);
+    onNavigate?.();
+  }
 
   const linkClass = mobile
     ? "w-full text-left px-4 py-3.5 rounded-xl text-base font-medium text-forest hover:bg-leaf active:bg-leaf transition-colors"
@@ -203,6 +224,36 @@ function MenuItems({ onNavigate, light, mobile = false }) {
             </div>
           )}
         </div>
+
+        {packages.length > 0 && (
+          <div className="w-full">
+            <button
+              type="button"
+              onClick={() => setPackagesOpen((v) => !v)}
+              className={`${linkClass} flex items-center justify-between`}
+            >
+              <span>Packages</span>
+              <ChevronDown
+                className={`w-4 h-4 text-forest/50 transition-transform ${packagesOpen ? "rotate-180" : ""}`}
+              />
+            </button>
+            {packagesOpen && (
+              <div className="mt-1 ml-2 pl-2 border-l-2 border-forest/10 space-y-0.5 max-h-80 overflow-y-auto">
+                {packages.map((pkg) => (
+                  <button
+                    key={pkg._id}
+                    type="button"
+                    onClick={() => goProduct(pkg._id)}
+                    className="w-full text-left flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-xs font-semibold text-forest hover:bg-leaf"
+                  >
+                    <Package className="w-3 h-3 text-gold shrink-0" />
+                    {pkg.title}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
       </nav>
     );
   }
@@ -214,6 +265,37 @@ function MenuItems({ onNavigate, light, mobile = false }) {
           {item.label}
         </button>
       ))}
+      {packages.length > 0 && (
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <button type="button" className={`${linkClass} flex items-center gap-1`}>
+              Packages <ChevronDown className="w-3.5 h-3.5 opacity-70" />
+            </button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="center" className="w-64 rounded-xl border-forest/10 shadow-2xl max-h-96 overflow-y-auto">
+            <DropdownMenuLabel className="text-forest">Combo Packages</DropdownMenuLabel>
+            <DropdownMenuSeparator />
+            {packages.map((pkg) => (
+              <DropdownMenuItem
+                key={pkg._id}
+                onClick={() => goProduct(pkg._id)}
+                className="cursor-pointer gap-2 py-2"
+              >
+                <Package className="w-3.5 h-3.5 text-gold shrink-0" />
+                <span className="truncate">{pkg.title}</span>
+              </DropdownMenuItem>
+            ))}
+            <DropdownMenuSeparator />
+            <DropdownMenuItem
+              onClick={() => { navigate("/shop/packages"); onNavigate?.(); }}
+              className="cursor-pointer font-semibold text-forest"
+            >
+              View All Packages
+              <ArrowRight className="w-4 h-4 ml-auto text-forest" />
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      )}
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <button type="button" className={`${linkClass} flex items-center gap-1`}>

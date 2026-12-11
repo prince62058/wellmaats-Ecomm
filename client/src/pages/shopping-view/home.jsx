@@ -17,6 +17,7 @@ import FlashSaleSection from "@/components/shopping-view/home/FlashSaleSection";
 import SpotlightSection from "@/components/shopping-view/home/SpotlightSection";
 import PromoBannerSection from "@/components/shopping-view/home/PromoBannerSection";
 import BestSellersSection from "@/components/shopping-view/home/BestSellersSection";
+import PackagesSection from "@/components/shopping-view/home/PackagesSection";
 import IngredientsStrip from "@/components/shopping-view/home/IngredientsStrip";
 
 function MarqueeBand() {
@@ -85,6 +86,9 @@ function ShoppingHome() {
 
       {/* 7. Best Sellers horizontal scroll */}
       <BestSellersSection products={productList || []} {...cartProps} />
+
+      {/* 7b. Combo Packages */}
+      <PackagesSection products={productList || []} {...cartProps} />
 
       {/* 8. Second promo banner */}
       <PromoBannerSection bannerIndex={1} />

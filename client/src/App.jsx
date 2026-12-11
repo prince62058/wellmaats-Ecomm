@@ -30,6 +30,7 @@ import SearchProducts from "./pages/shopping-view/search";
 import ScrollToTop from "./components/common/scroll-to-top";
 import OfferZone from "./pages/shopping-view/offer-zone";
 import BestSellers from "./pages/shopping-view/best-sellers";
+import PackagesPage from "./pages/shopping-view/packages";
 import Blogs from "./pages/shopping-view/blogs";
 import BlogDetail from "./pages/shopping-view/blog-detail";
 import WishlistPage from "./pages/shopping-view/wishlist";
@@ -124,6 +125,7 @@ function App() {
           <Route path="search" element={<SearchProducts />} />
           <Route path="offer-zone" element={<OfferZone />} />
           <Route path="best-sellers" element={<BestSellers />} />
+          <Route path="packages" element={<PackagesPage />} />
           <Route path="wishlist" element={<WishlistPage />} />
           <Route path="product/:id" element={<ProductDetailPage />} />
           <Route path="referral" element={<ReferralPage />} />
