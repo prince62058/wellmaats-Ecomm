@@ -1,25 +1,6 @@
 import { Outlet } from "react-router-dom";
 import { useSiteSettings } from "@/hooks/use-site-settings";
 
-function TreeLogo({ size = 64 }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 64 72" fill="none">
-      <rect x="29" y="54" width="6" height="14" rx="3" fill="#C8A54A" />
-      <path d="M35 63 Q44 65 48 68" stroke="#C8A54A" strokeWidth="2" strokeLinecap="round" />
-      <path d="M29 63 Q20 65 16 68" stroke="#C8A54A" strokeWidth="2" strokeLinecap="round" />
-      <circle cx="32" cy="44" r="18" fill="#C8A54A" opacity="0.13" />
-      <circle cx="32" cy="40" r="14" fill="#C8A54A" opacity="0.22" />
-      <circle cx="32" cy="35" r="11" fill="#C8A54A" opacity="0.38" />
-      <circle cx="32" cy="30" r="8" fill="#C8A54A" opacity="0.62" />
-      <circle cx="32" cy="25" r="6" fill="#C8A54A" opacity="0.95" />
-      <circle cx="22" cy="32" r="2.2" fill="#C8A54A" opacity="0.82" />
-      <circle cx="42" cy="32" r="2.2" fill="#C8A54A" opacity="0.82" />
-      <circle cx="20" cy="42" r="1.8" fill="#C8A54A" opacity="0.6" />
-      <circle cx="44" cy="42" r="1.8" fill="#C8A54A" opacity="0.6" />
-    </svg>
-  );
-}
-
 const FEATURES = [
   { emoji: "🌿", label: "100% Ayurvedic" },
   { emoji: "🧪", label: "Lab Tested" },
@@ -91,20 +72,11 @@ export default function AuthLayout() {
         <div className="flex flex-1 items-center justify-center px-4 py-8 sm:px-6">
           <div className="w-full max-w-[400px] bg-white rounded-2xl shadow-lg px-6 py-7 sm:px-8 sm:py-8 border border-gray-100">
             <div className="flex flex-col items-center mb-6 select-none">
-              <TreeLogo size={56} />
-              <div className="text-center mt-2">
-                <p className="font-display font-bold text-[1.05rem] tracking-[0.18em] uppercase text-[#0c6534]">
-                  {brand.name || "Wellmaats"}
-                </p>
-                <div className="flex items-center justify-center gap-2 my-0.5">
-                  <span className="h-px w-5 bg-[#C8A54A]" />
-                  <p className="text-[10px] font-bold tracking-[0.4em] uppercase text-[#C8A54A]">Aarogya Life</p>
-                  <span className="h-px w-5 bg-[#C8A54A]" />
-                </div>
-                <p className="text-[11px] italic text-[#C8A54A]">
-                  — {brand.tagline || "Nature Cures Life"} —
-                </p>
-              </div>
+              <img
+                src="https://sgp1.digitaloceanspaces.com/marketingkart.aii/Wellmaats/1797001784339-5a4bdfd5cdc1e03e.png"
+                alt={brand.name || "Wellmaats"}
+                className="h-[100px] w-auto object-contain"
+              />
             </div>
             <Outlet />
           </div>
