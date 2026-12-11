@@ -35,7 +35,7 @@ export default function AuthLayout() {
       {/* LEFT — full height static image panel */}
       <aside className="hidden md:flex md:w-[46%] lg:w-1/2 relative shrink-0 min-h-screen">
         <img
-          src="/auth-bg.png"
+          src="https://sgp1.digitaloceanspaces.com/marketingkart.aii/Wellmaats/1791961886471-3f31d20658c84c2d.png"
           alt=""
           className="absolute inset-0 w-full h-full object-cover object-center"
         />
@@ -77,7 +77,11 @@ export default function AuthLayout() {
       <main className="flex flex-1 flex-col min-h-screen min-w-0 bg-[#f5faf4]">
         {/* Mobile banner */}
         <div className="md:hidden relative h-[120px] shrink-0">
-          <img src="/auth-bg.png" alt="" className="absolute inset-0 w-full h-full object-cover" />
+          <img
+            src="https://sgp1.digitaloceanspaces.com/marketingkart.aii/Wellmaats/1791961886471-3f31d20658c84c2d.png"
+            alt=""
+            className="absolute inset-0 w-full h-full object-cover"
+          />
           <div className="absolute inset-0 bg-black/35 flex flex-col items-center justify-center">
             <p className="font-display font-bold text-white text-xl">Nature Cures Life</p>
             <p className="text-white/75 text-xs italic mt-0.5">— Ayurvedic Wellness —</p>
