@@ -165,7 +165,11 @@ export default function LoginModal() {
           >
             <X className="w-4 h-4" />
           </button>
-          <p className="text-gold text-[10px] font-bold uppercase tracking-[0.3em] mb-1">{brand.company} · Drops</p>
+          <img
+            src={brand.logo || "/wellmaats-logo.png?v=6"}
+            alt={brand.company || brand.name || "Wellmaats"}
+            className="h-10 w-auto object-contain bg-white rounded-lg px-2 py-1 mx-auto mb-2"
+          />
           <h2 className="text-white font-display text-2xl font-bold">Welcome Back!</h2>
           <p className="text-white/70 text-sm mt-1">Login to continue</p>
         </div>

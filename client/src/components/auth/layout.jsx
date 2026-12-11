@@ -29,9 +29,11 @@ export default function AuthLayout() {
         />
 
         <div className="relative z-10 flex flex-col justify-center h-full px-8 lg:px-12 py-10 max-w-[52%]">
-          <p className="text-[11px] font-bold tracking-[0.28em] uppercase mb-3 text-[#C8A54A]">
-            {brand.name || "Wellmaats"} · Aarogya Life
-          </p>
+          <img
+            src={brand.logo || "/wellmaats-logo.png?v=6"}
+            alt={brand.company || brand.name || "Wellmaats"}
+            className="h-10 w-auto object-contain mb-3"
+          />
           <h1 className="font-display font-bold text-[#0c6534] leading-[1.08] text-[clamp(2.2rem,3.2vw,3.4rem)] mb-3">
             Nature
             <br />
@@ -73,9 +75,9 @@ export default function AuthLayout() {
           <div className="w-full max-w-[400px] bg-white rounded-2xl shadow-lg px-6 py-7 sm:px-8 sm:py-8 border border-gray-100">
             <div className="flex flex-col items-center mb-6 select-none">
               <img
-                src="https://sgp1.digitaloceanspaces.com/marketingkart.aii/Wellmaats/1797001784339-5a4bdfd5cdc1e03e.png"
-                alt={brand.name || "Wellmaats"}
-                className="h-[100px] w-auto object-contain"
+                src={brand.logo || "/wellmaats-logo.png?v=6"}
+                alt={brand.company || brand.name || "Wellmaats"}
+                className="h-16 w-auto object-contain"
               />
             </div>
             <Outlet />
